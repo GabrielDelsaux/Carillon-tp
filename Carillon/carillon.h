@@ -1,3 +1,15 @@
+//*********************************************************************************************
+//* Programme : carillon.h                                                 Date : 27/11/2026
+//*--------------------------------------------------------------------------------------------
+//* Dernière mise à jour : 27/11/2026
+//*
+//* Programmeurs : Gabriel Delsaux                                            Classe : CIEL2
+//*                Loic Delobel
+//*--------------------------------------------------------------------------------------------
+//* But : Déclarer la classe Carillon et les membres nécessaires au pilotage des carillons
+//* Programmes associés : carillon.cpp, main.cpp
+//*********************************************************************************************
+
 #pragma once
 
 #include <QWidget>

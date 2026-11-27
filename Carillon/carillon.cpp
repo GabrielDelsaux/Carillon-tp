@@ -1,3 +1,15 @@
+//*********************************************************************************************
+//* Programme : carillon.cpp                                               Date : 27/11/2026
+//*--------------------------------------------------------------------------------------------
+//* Dernière mise à jour : 27/11/2026
+//*
+//* Programmeurs : Gabriel Delsaux                                            Classe : CIEL2
+//*                Loic Delobel
+//*--------------------------------------------------------------------------------------------
+//* But : Implémenter l'interface Qt, la communication Modbus TCP et le pilotage des cloches
+//* Programmes associés : carillon.h, main.cpp
+//*********************************************************************************************
+
 #include "carillon.h"
 
 #include <QVBoxLayout>
