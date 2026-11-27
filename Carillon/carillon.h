@@ -1,0 +1,44 @@
+#pragma once
+
+#include <QWidget>
+#include <QPushButton>
+#include <QLineEdit>
+#include <QTcpSocket>
+#include <QElapsedTimer>
+#include <QVector>
+#include <QPair>
+
+class QKeyEvent;
+class QCloseEvent;
+
+class Carillon : public QWidget
+{
+public:
+    Carillon();
+
+protected:
+    void keyPressEvent(QKeyEvent* e) override;
+    void closeEvent(QCloseEvent* e) override;
+
+private:
+    void ecrire();
+    bool frapper(int i);
+    void toutCouper();
+
+    QTcpSocket sock;
+    QLineEdit* ip = new QLineEdit("192.168.64.200");
+    QPushButton* btnCo = new QPushButton("Connexion");
+    QPushButton* btnEnreg = new QPushButton("Enregistrer");
+    QPushButton* btnLire = new QPushButton("Lire");
+    QPushButton* btnStop = new QPushButton("TOUT COUPER");
+    QPushButton* cloche[4];
+
+    const int touches[4] = { Qt::Key_Q, Qt::Key_S, Qt::Key_D, Qt::Key_F };
+
+    quint16 masque = 0;   // ce qu'on met dans MW2, 1 bit par cloche
+    quint16 trame = 0;    // compteur pour le numero de transaction
+    QElapsedTimer dernier[4], chrono;
+    QVector<QPair<qint64, int>> notes;   // (moment en ms, cloche)
+    bool enreg = false;
+    int lecture = 0;   // si ca change, les notes deja programmees ne jouent plus
+};
