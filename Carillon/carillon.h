@@ -23,6 +23,8 @@
 class QKeyEvent;
 class QCloseEvent;
 
+//Déclarer la classe
+
 class Carillon : public QWidget
 {
 public:
@@ -37,8 +39,11 @@ private:
     bool frapper(int i);
     void toutCouper();
 
+    //Ajout de la connexion TCP
     QTcpSocket sock;
-    QLineEdit* ip = new QLineEdit("192.168.64.200");
+
+    //Ajout des boutons 
+    QLineEdit* ip = new QLineEdit("192.168.64.125");
     QPushButton* btnCo = new QPushButton("Connexion");
     QPushButton* btnEnreg = new QPushButton("Enregistrer");
     QPushButton* btnLire = new QPushButton("Lire");
@@ -47,10 +52,14 @@ private:
 
     const int touches[4] = { Qt::Key_Q, Qt::Key_S, Qt::Key_D, Qt::Key_F };
 
-    quint16 masque = 0;   // ce qu'on met dans MW2, 1 bit par cloche
-    quint16 trame = 0;    // compteur pour le numero de transaction
+    //enregistrement sur 16 bits
+    quint16 masque = 0; 
+    //Compte les trames envoyé
+    quint16 trame = 0;   
+    //Anti rebond
     QElapsedTimer dernier[4], chrono;
-    QVector<QPair<qint64, int>> notes;   // (moment en ms, cloche)
+    //Liste les notes enregistrer
+    QVector<QPair<qint64, int>> notes;  
     bool enreg = false;
-    int lecture = 0;   // si ca change, les notes deja programmees ne jouent plus
+    int lecture = 0;   
 };
