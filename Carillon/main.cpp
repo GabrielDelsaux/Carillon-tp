@@ -16,6 +16,7 @@
 int main(int argc, char* argv[])
 {
     QApplication app(argc, argv);
+    //le constructeurs s'éxécute ici
     Carillon c;
     c.show();
     return app.exec();

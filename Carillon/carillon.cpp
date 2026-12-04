@@ -101,6 +101,7 @@ void Carillon::ecrire()
     //masque de bits sur 2 octets 
     f[10] = char(masque >> 8); f[11] = char(masque & 0xFF);
     trame++;
+    //Envoie de tout les octets sur le réseau 
     sock.write(f);
 }
 
@@ -108,16 +109,19 @@ bool Carillon::frapper(int i)
 {
     if (sock.state() != QAbstractSocket::ConnectedState) return false;
 
-    // pas deux coups trop rapproches sur la meme cloche, sinon on abime le marteau
+    //anti rebond 
     if (dernier[i].isValid() && dernier[i].elapsed() < 250) return false;
     dernier[i].restart();
 
+    //Décale le bit 1 
     masque |= 1 << i;  ecrire();
-    // on relache apres 60 ms pour que le marteau retombe
+    
+    //au bout de 60ms le marteur se remet en position
     QTimer::singleShot(60, this, [=]() { masque &= ~(1 << i); ecrire(); });
 
+    //permet ol'enregistrement
     if (enreg) {
-        if (notes.isEmpty()) chrono.start();   // le temps part de la 1ere note
+        if (notes.isEmpty()) chrono.start();   
         notes.append({ chrono.elapsed(), i });
     }
     return true;
@@ -132,7 +136,9 @@ void Carillon::toutCouper()
 
 void Carillon::keyPressEvent(QKeyEvent* e)
 {
-    if (e->isAutoRepeat()) return;   // touche maintenue = on ignore
+    //Si on maintiens une touche c'est ignoré 
+    if (e->isAutoRepeat()) return;   
+    //Compare les touches pour savoir quelle cloche doit sonné
     for (int i = 0; i < 4; ++i)
         if (e->key() == touches[i]) frapper(i);
 }
